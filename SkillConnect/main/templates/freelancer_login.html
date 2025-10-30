@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freelancer Login</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <div class="form-container">
+    <h2>Freelancer Login</h2>
+    <form method="POST">
+      {% csrf_token %}
+      <input type="text" name="name" placeholder="Enter your name" required>
+      <input type="password" name="password" placeholder="Enter your password" required>
+      <button type="submit" class="btn">Login</button>
+    </form>
+
+    <p>Don’t have an account? <a href="{% url 'freelancer_register' %}">Register here</a></p>
+    <a href="{% url 'home' %}" class="back">← Back to Home</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,113 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freelancer Dashboard | SkillConnect</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #eef2f3, #8e9eab);
+            height: 100vh;
+            display: flex;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: #0a3d62;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 40px;
+            box-shadow: 4px 0 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .sidebar h2 {
+            margin-bottom: 40px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #f1f2f6;
+        }
+
+        .sidebar a {
+            width: 80%;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            padding: 12px 0;
+            margin: 8px 0;
+            border-radius: 8px;
+            background-color: transparent;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .sidebar a:hover {
+            background-color: #1e90ff;
+            transform: scale(1.05);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dashboard-card {
+            background: white;
+            width: 70%;
+            max-width: 600px;
+            padding: 50px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .dashboard-card h1 {
+            font-size: 28px;
+            color: #1e272e;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-card p {
+            color: #576574;
+            font-size: 17px;
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Dashboard Menu</h2>
+        <a href="#">🏠 Dashboard</a>
+        <a href="{% url 'update_profile' %}">✏️ Update Profile</a>
+        <a href="{% url 'view_profile' %}">👁️ View Profile</a>
+        <a href="{% url 'home' %}">🚪 Logout</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="dashboard-card">
+            <h1>Hello, {{ freelancer_name }}</h1>
+            <p>Welcome to your Freelancer Dashboard.</p>
+            <p>Use the sidebar to update or view your profile.</p>
+        </div>
+    </div>
+
+</body>
+</html>

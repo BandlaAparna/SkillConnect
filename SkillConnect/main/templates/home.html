@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillConnect</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>
+    /* Center everything on the page */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74b9ff, #a29bfe);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .home-container {
+      text-align: center;
+      background: white;
+      padding: 50px 80px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      font-size: 2em;
+      color: #2d3436;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #636e72;
+      margin-bottom: 25px;
+      font-size: 1.1em;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #0984e3;
+      color: white;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 16px;
+      margin: 10px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #74b9ff;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="home-container">
+    <h1>Welcome to SkillConnect</h1>
+    <p>Please choose your role to continue:</p>
+
+    <a href="{% url 'recruiter_register' %}" class="btn">Recruiter</a>
+    <a href="{% url 'freelancer_register' %}" class="btn">Freelancer</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,117 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruiter Dashboard | SkillConnect</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #dfe9f3 0%, #ffffff 100%);
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+        }
+
+        .navbar {
+            background-color: #0a3d62;
+            color: white;
+            padding: 18px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .navbar h2 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar a {
+            background-color: #ff4757;
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: 0.3s ease;
+        }
+
+        .navbar a:hover {
+            background-color: #e84118;
+            transform: scale(1.05);
+        }
+
+        .dashboard-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: calc(100vh - 80px);
+        }
+
+        .dashboard-card {
+            background-color: white;
+            width: 420px;
+            padding: 40px 35px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 28px rgba(0,0,0,0.15);
+        }
+
+        .dashboard-card h1 {
+            font-size: 26px;
+            color: #1e272e;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-card p {
+            color: #576574;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background-color: #1e90ff;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #0c6ed4;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <h2>👋 Welcome, {{ recruiter_name }}</h2>
+        <a href="{% url 'home' %}">Logout</a>
+    </div>
+
+    <div class="dashboard-container">
+        <div class="dashboard-card">
+            <h1>Recruiter Dashboard</h1>
+            <p>Use this panel to manage job posts and freelancer applications.</p>
+            <button class="btn">+ Post a New Job</button>
+        </div>
+    </div>
+
+</body>
+</html>

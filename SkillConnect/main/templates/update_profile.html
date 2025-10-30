@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Update Profile</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <div class="form-container">
+    <h2>Update Your Profile</h2>
+    <form method="POST">
+      {% csrf_token %}
+      <input type="text" name="name" placeholder="Full Name" required>
+      <input type="text" name="education" placeholder="Education" required>
+      <input type="date" name="dob" required>
+      <input type="text" name="experience" placeholder="Experience" required>
+      <input type="text" name="skills" placeholder="Skills (comma separated)" required>
+      <button type="submit" class="btn">Save Profile</button>
+    </form>
+    <a href="{% url 'freelancer_dashboard' %}" class="back">← Back</a>
+  </div>
+</body>
+</html>

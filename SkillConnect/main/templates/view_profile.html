@@ -1,0 +1,90 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Profile | SkillConnect</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #dfe9f3, #ffffff);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-container {
+            background: white;
+            width: 80%;
+            max-width: 600px;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            text-align: left;
+            animation: fadeIn 0.8s ease;
+        }
+
+        h1 {
+            text-align: center;
+            color: #0a3d62;
+            font-size: 28px;
+            margin-bottom: 30px;
+        }
+
+        p {
+            font-size: 17px;
+            color: #2f3542;
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        strong {
+            color: #1e90ff;
+        }
+
+        .close-btn {
+            display: block;
+            width: 120px;
+            margin: 30px auto 0;
+            padding: 10px 0;
+            background-color: #ff4757;
+            color: white;
+            text-align: center;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background-color: #e84118;
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-container">
+        <h1>Your Profile</h1>
+
+        <p><strong>Name:</strong> Bandla Aparna</p>
+        <p><strong>Education:</strong> B.Tech</p>
+        <p><strong>Date of Birth:</strong> 2005-12-17</p>
+        <p><strong>Experience:</strong> Intern</p>
+        <p><strong>Skills:</strong> Leadership, Time Management</p>
+
+        <a href="{% url 'freelancer_dashboard' %}" class="close-btn">Close</a>
+    </div>
+
+</body>
+</html>
+
